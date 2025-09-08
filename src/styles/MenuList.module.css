@@ -1,0 +1,52 @@
+.line {
+  position: absolute;
+  top: 50%;
+  right: 0; /* این خط به انتهای li چسبیده */
+  transform: translateY(-50%);
+  width: 20px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.4);
+  opacity: 0.75;
+  transition: width 0.3s cubic-bezier(.22,1,.36,1),
+              background-color 0.3s ease,
+              opacity 0.3s ease;
+  pointer-events: none;
+}
+
+
+/* هاور روی هر آیتم */
+.menuRoot li:hover > .line {
+  width: 10%; /* طول بلندتر */
+  background-color: #fff; /* رنگ سفید */
+  opacity: 1;
+}
+
+/* خط آیتم فعال */
+.activeLine {
+  width: 10%;
+  background-color: #fff;
+  opacity: 1;
+}
+
+/* شماره‌ها — فقط spanهایی که کلاس line ندارند */
+.menuRoot li span:not(.line) {
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.6;
+}
+
+/* شماره آیتم فعال */
+.activeNumber {
+  background: #fff;
+  color: #000;
+  opacity: 1;
+}
+
+/* لینک فعال در منو */
+.activeLink {
+  opacity: 1 !important;
+}

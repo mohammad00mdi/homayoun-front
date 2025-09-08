@@ -1,0 +1,445 @@
+@import "tailwindcss";
+
+:root {
+  --background: #000000;
+  --foreground: #ffffff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+@font-face {
+  font-family: "DIN Condensed";
+  src: url("/font/DIN Condensed Light.otf") format("opentype");
+  font-weight: normal;
+  font-style: normal;
+}
+body {
+  background: #000000;
+  color: #ffffff;
+  font-family: "DIN Condensed", sans-serif;
+}
+  html, body {
+  height: 100%;
+  overflow: hidden;
+  background: #000000;
+}
+/* برای تمام مرورگرها */
+.scrollbar-hide {
+  -ms-overflow-style: none;  /* IE و Edge */
+  scrollbar-width: none;     /* Firefox */
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;             /* Chrome, Safari */
+}
+
+/* Ensure all page containers have black background */
+.page-scroll {
+  background-color: #000000 !important;
+}
+
+main {
+  background-color: #000000 !important;
+}
+
+
+.max-w-6xl {
+  max-width: none !important;
+  margin-left: 20px;   /* فاصله کمتر در موبایل */
+  margin-right: 20px;  /* فاصله کمتر در موبایل */
+  margin-top: 25px;
+  margin-bottom: 15px;
+}
+@media (min-width: 768px) {
+  .max-w-6xl {
+    margin-left: 50px;
+    margin-right: 50px;
+  }
+}
+
+.policy-links {
+  font-family: "Horizontal", sans-serif;
+}
+
+.menu-link {
+  font-family: "DIN Condensed", sans-serif;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: 28px;
+  line-height: 1.4;
+}
+.page-scroll {
+  /* Match Menu.jsx timing via CSS variables with sensible fallbacks */
+  transition: transform var(--menu-duration, 0.55s) var(--menu-ease, cubic-bezier(0.4, 0, 0.2, 1));
+}
+:root.menu-open .page-scroll {
+  overflow: hidden !important;
+  transform: translateY(100vh);
+}
+
+body::before {
+			content: "";
+			position: fixed;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			opacity: 0.065;
+			background: url("/noise/noise.gif") center center;
+			z-index: 99999; 
+			pointer-events: none;
+	}
+/* Modal backdrop: strong blur + Safari support */
+.modal-backdrop {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  will-change: backdrop-filter, opacity;
+}
+
+/* برای z-index های خیلی بالا در پروژه */
+.z-modal {
+  z-index: 9999;
+}
+
+/* جلوگیری از “jump” اسکرول وقتی مودال بازه */
+.body-locked {
+  overflow: hidden;
+}
+
+/* =========================
+   Cormorant Garamond (TTF)
+   ========================= */
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("/font/CORMORANTGARAMOND-LIGHT.TTF") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("/font/CORMORANTGARAMONDLIGHT ITALIC.TTF") format("truetype");
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("/font/CORMORANTGARAMOND-REGULAR.TTF") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("/font/CORMORANT GARAMOND D-ITALIC.TTF") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("/font/CORMORANT GARAMOND D-MEDIUM.TTF") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("/font/CORMORANT GARAMOND D-MEDIUM ITALIC.TTF") format("truetype");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("/font/CORMORANT GARAMOND D-SEMIBOLD.TTF") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("/font/CORMORANT GARAMOND D-SEMIBOLD ITALIC.TTF") format("truetype");
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("/font/CORMORANT GARAMOND D-BOLD.TTF") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("/font/CORMORANT GARAMOND D-BOLD ITALIC.TTF") format("truetype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* =========================
+   DIN Condensed (OTF/TTF)
+   ========================= */
+@font-face {
+  font-family: "DIN Condensed";
+  src: url("/font/DIN Condensed Light.otf") format("opentype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DIN Condensed";
+  src: url("/font/DIN CONDENSED REGULAR.OTF") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DIN Condensed";
+  src: url("/font/DIN-CONDENSED-BOLD.TTF") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* =========================
+   W_RAY (TTF)
+   ========================= */
+@font-face {
+  font-family: "W Ray";
+  src: url("/font/W_RAY LIGHT.TTF") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "W Ray";
+  src: url("/font/W_RAY.TTF") format("truetype"); /* Regular */
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "W Ray";
+  src: url("/font/W_RAY MEDIUM.TTF") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "W Ray";
+  src: url("/font/W_RAY BOLD.TTF") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "W Ray";
+  src: url("/font/W_RAY EXTRA BOLD.TTF") format("truetype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "W Ray";
+  src: url("/font/W_RAY BLACK.TTF") format("truetype");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "W Ray";
+  src: url("/font/W_RAY EXTRA BLACK.TTF") format("truetype");
+  font-weight: 950; /* اگر مرورگر پشتیبانی نکرد 900 هم قابل قبوله */
+  font-style: normal;
+  font-display: swap;
+}
+
+/* =========================
+   فونت‌های سفارشی به کلاس‌ها
+   ========================= */
+
+/* -------- Cormorant Garamond -------- */
+.font-cormorant-light {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 300;
+}
+.font-cormorant-regular {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 400;
+}
+.font-cormorant-medium {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 500;
+}
+.font-cormorant-semibold {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 600;
+}
+.font-cormorant-bold {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 700;
+}
+
+/* ایتالیک */
+.font-cormorant-light-italic {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 300;
+  font-style: italic;
+}
+.font-cormorant-regular-italic {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 400;
+  font-style: italic;
+}
+.font-cormorant-medium-italic {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 500;
+  font-style: italic;
+}
+.font-cormorant-semibold-italic {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 600;
+  font-style: italic;
+}
+.font-cormorant-bold-italic {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 700;
+  font-style: italic;
+}
+
+/* -------- DIN Condensed -------- */
+.font-din-light {
+  font-family: "DIN Condensed", sans-serif;
+  font-weight: 300;
+}
+.font-din-regular {
+  font-family: "DIN Condensed", sans-serif;
+  font-weight: 400;
+}
+.font-din-bold {
+  font-family: "DIN Condensed", sans-serif;
+  font-weight: 700;
+}
+
+/* -------- W Ray -------- */
+.font-wray-light {
+  font-family: "W Ray", sans-serif;
+  font-weight: 300;
+}
+.font-wray-regular {
+  font-family: "W Ray", sans-serif;
+  font-weight: 400;
+}
+.font-wray-medium {
+  font-family: "W Ray", sans-serif;
+  font-weight: 500;
+}
+.font-wray-bold {
+  font-family: "W Ray", sans-serif;
+  font-weight: 700;
+}
+.font-wray-extrabold {
+  font-family: "W Ray", sans-serif;
+  font-weight: 800;
+}
+.font-wray-black {
+  font-family: "W Ray", sans-serif;
+  font-weight: 900;
+}
+.font-wray-extrablack {
+  font-family: "W Ray", sans-serif;
+  font-weight: 950;
+}
+/* =========================
+   Peyda (TTF, 10 weights)
+   ========================= */
+   @font-face {
+    font-family: "Peyda";
+    src: url("/font/Peyda-Thin.ttf") format("truetype");
+    font-weight: 100; /* Thin */
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Peyda";
+    src: url("/font/Peyda-ExtraLight.ttf") format("truetype");
+    font-weight: 200; /* ExtraLight */
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Peyda";
+    src: url("/font/Peyda-Light.ttf") format("truetype");
+    font-weight: 300; /* Light */
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Peyda";
+    src: url("/font/Peyda-Regular.ttf") format("truetype");
+    font-weight: 400; /* Regular */
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Peyda";
+    src: url("/font/Peyda-Medium.ttf") format("truetype");
+    font-weight: 500; /* Medium */
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Peyda";
+    src: url("/font/Peyda-SemiBold.ttf") format("truetype");
+    font-weight: 600; /* SemiBold */
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Peyda";
+    src: url("/font/Peyda-Bold.ttf") format("truetype");
+    font-weight: 700; /* Bold */
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Peyda";
+    src: url("/font/Peyda-ExtraBold.ttf") format("truetype");
+    font-weight: 800; /* ExtraBold */
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Peyda";
+    src: url("/font/Peyda-Black.ttf") format("truetype");
+    font-weight: 900; /* Black */
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Peyda";
+    src: url("/font/Peyda-ExtraBlack.ttf") format("truetype");
+    font-weight: 950; /* ExtraBlack (اگر پشتیبانی نشد، مرورگر روی 900 می‌افتد) */
+    font-style: normal;
+    font-display: swap;
+  }
+  
+  .font-peyda        { font-family: "Peyda", sans-serif; }
+  .font-peyda-thin   { font-family: "Peyda", sans-serif; font-weight: 100; }
+  .font-peyda-extralight { font-family: "Peyda", sans-serif; font-weight: 200; }
+  .font-peyda-light  { font-family: "Peyda", sans-serif; font-weight: 300; }
+  .font-peyda-regular{ font-family: "Peyda", sans-serif; font-weight: 400; }
+  .font-peyda-medium { font-family: "Peyda", sans-serif; font-weight: 500; }
+  .font-peyda-semibold{ font-family: "Peyda", sans-serif; font-weight: 600; }
+  .font-peyda-bold   { font-family: "Peyda", sans-serif; font-weight: 700; }
+  .font-peyda-extrabold{ font-family: "Peyda", sans-serif; font-weight: 800; }
+  .font-peyda-black  { font-family: "Peyda", sans-serif; font-weight: 900; }
+  .font-peyda-extrablack{ font-family: "Peyda", sans-serif; font-weight: 950; }
+  
